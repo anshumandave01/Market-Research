@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInsights | Market Analysis Platform</title>
+    <meta name="description" content="Turn Data Into Market Opportunities with our Smart Market Analysis Platform.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="gradient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-chart-pie text-gradient"></i>
+                <span>SmartInsights</span>
+            </div>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#examples">Examples</a>
+                <a href="#benefits">Benefits</a>
+            </div>
+            <a href="#compare" class="btn-primary">Start Analysis</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="compare">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge glass fade-in-up">
+                        <i class="fa-solid fa-sparkles text-gradient"></i> AI-Powered Market Intelligence
+                    </div>
+                    <h1 class="fade-in-up delay-1">Turn Data Into <br><span class="text-gradient">Market
+                            Opportunities</span></h1>
+                    <p class="fade-in-up delay-2">Our platform empowers businesses, entrepreneurs, and analysts to make
+                        smarter decisions using Google-based data analysis and real-time market insights. Instead of
+                        guessing market trends, get clear, result-driven analysis backed by reliable data.</p>
+
+                    <!-- The Main Comparison Tool UI -->
+                    <div class="analyzer-card glass fade-in-up delay-3">
+                        <div class="card-header">
+                            <h3>Enter Two Comparison Data Points</h3>
+                            <p>Compare product demand, sales data, keywords, or market segments.</p>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-field">
+                                <i class="fa-solid fa-database icon-left"></i>
+                                <input type="text" id="dataPoint1" placeholder="e.g. Product A demand">
+                            </div>
+                            <div class="vs-badge">
+                                <span>VS</span>
+                            </div>
+                            <div class="input-field">
+                                <i class="fa-solid fa-database icon-left"></i>
+                                <input type="text" id="dataPoint2" placeholder="e.g. Product B demand">
+                            </div>
+                            <button class="btn-analyze" id="analyzeBtn">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze
+                            </button>
+                        </div>
+
+                        <!-- AI Suggestion -->
+                        <div class="ai-suggestion">
+                            <div class="suggestion-icon">
+                                <i class="fa-solid fa-lightbulb text-gradient"></i>
+                            </div>
+                            <div class="suggestion-text">
+                                <span class="label">Smart Suggestion:</span>
+                                <span id="typewriter" class="typing"></span><span class="cursor"></span>
+                            </div>
+                            <button class="btn-use-suggestion" id="useSuggestionBtn" title="Use Suggestion">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden by default) -->
+        <section class="results-section hidden" id="resultsSection">
+            <div class="container">
+                <div class="results-header text-center">
+                    <h2 class="title">Analysis <span class="text-gradient">Results</span></h2>
+                    <p class="subtitle" id="insightSummary">Comparing growth trends over the last 6 months.</p>
+                </div>
+
+                <div class="chart-container glass">
+                    <canvas id="marketChart"></canvas>
+
+                    <div class="chart-actions text-center mt-4">
+                        <button class="btn-primary" id="downloadCsvBtn">
+                            <i class="fa-solid fa-download"></i> Download Data (CSV)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="title">How It <span class="text-gradient">Works</span></h2>
+                    <p class="subtitle">A simple four-step process to unlock powerful market intelligence.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <!-- Step 1 -->
+                    <div class="step-card glass stagger-1">
+                        <div class="step-number">01</div>
+                        <div class="step-icon"><i class="fa-solid fa-code-compare"></i></div>
+                        <h3>Enter Two Data Points</h3>
+                        <p>Users provide two datasets (e.g., product demand, keywords, market segments, or time
+                            periods).</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="step-card glass stagger-2">
+                        <div class="step-number">02</div>
+                        <div class="step-icon"><i class="fa-brands fa-google"></i></div>
+                        <h3>Google Data Integration</h3>
+                        <p>Our system analyzes relevant information using Google data analytics sources to validate
+                            trends.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="step-card glass stagger-3">
+                        <div class="step-number">03</div>
+                        <div class="step-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Advanced Analysis Engine</h3>
+                        <p>Compares datasets to identify market growth trends 📈, demand patterns, and competitive
+                            opportunities.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="step-card glass stagger-4">
+                        <div class="step-number">04</div>
+                        <div class="step-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                        <h3>Result-Driven Insights</h3>
+                        <p>Receive clear visual reports showing which market is growing faster, risk indicators, and
+                            strategic recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section class="examples" id="examples">
+            <div class="container">
+                <div class="section-header text-center fade-in-up">
+                    <h2 class="title">Example <span class="text-gradient">Comparisons</span></h2>
+                    <p class="subtitle">What can you compare with SmartInsights?</p>
+                </div>
+
+                <div class="example-grid">
+                    <div class="example-card glass fade-in-up">
+                        <div class="icon-wrapper"><i class="fa-solid fa-box-open"></i></div>
+                        <h4>Product A vs Product B</h4>
+                        <p>Compare product demand and market saturation to decide what to launch next.</p>
+                    </div>
+                    <div class="example-card glass fade-in-up delay-1">
+                        <div class="icon-wrapper"><i class="fa-solid fa-calendar-trend-up"></i></div>
+                        <h4>Market Growth 2023 vs 2025</h4>
+                        <p>Analyze historical data against future projections to spot emerging trends.</p>
+                    </div>
+                    <div class="example-card glass fade-in-up delay-2">
+                        <div class="icon-wrapper"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h4>Brand A vs Brand B</h4>
+                        <p>Evaluate search trends and brand sentiment to identify competitive gaps.</p>
+                    </div>
+                    <div class="example-card glass fade-in-up delay-3">
+                        <div class="icon-wrapper"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h4>City A vs City B</h4>
+                        <p>Compare market demand geographically to find the best location for expansion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits" id="benefits">
+            <div class="container benefits-container">
+                <div class="benefits-content fade-in-up">
+                    <h2 class="title">Why Use Our <span class="text-gradient">Platform?</span></h2>
+                    <p class="subtitle">Stop relying on assumptions. Use real data, real comparisons, and real insights
+                        to find the next big opportunity in your market.</p>
+
+                    <ul class="benefits-list">
+                        <li>
+                            <i class="fa-solid fa-check-circle text-gradient"></i>
+                            <span>Data powered by reliable Google analytics signals</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-circle text-gradient"></i>
+                            <span>Comparison-based analysis for accurate decisions</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-circle text-gradient"></i>
+                            <span>Easy-to-understand, beautifully visual reports</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-circle text-gradient"></i>
+                            <span>Discover hidden market gaps and opportunities</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-check-circle text-gradient"></i>
+                            <span>Ideal for business owners, startups, and investors</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="benefits-visual glass fade-in-up delay-2">
+                    <div class="mock-chart">
+                        <div class="chart-header">
+                            <div>
+                                <h5>Market Growth Trends</h5>
+                                <span class="badge-small positive">+24.5% Overall</span>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <!-- CSS pure chart visual -->
+                            <div class="bar-group">
+                                <div class="bar bar-1" style="height: 60%"></div>
+                                <div class="bar bar-2" style="height: 85%"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-1" style="height: 40%"></div>
+                                <div class="bar bar-2" style="height: 95%"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-1" style="height: 70%"></div>
+                                <div class="bar bar-2" style="height: 65%"></div>
+                            </div>
+                            <div class="bar-group">
+                                <div class="bar bar-1" style="height: 50%"></div>
+                                <div class="bar bar-2" style="height: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item"><span class="dot dot-1"></span> Dataset A</div>
+                            <div class="legend-item"><span class="dot dot-2"></span> Dataset B</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container text-center">
+                <div class="cta-box glass fade-in-up">
+                    <h2>Make Better Business Decisions</h2>
+                    <p>Start your analysis today. Enter two data points and unlock powerful market intelligence.</p>
+                    <a href="#compare" class="btn-primary btn-large">Start Free Analysis</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fa-solid fa-chart-pie text-gradient"></i>
+                        <span>SmartInsights</span>
+                    </div>
+                    <p>Turning complex data into clear, result-driven market opportunities.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Platform</h4>
+                        <a href="#">How it Works</a>
+                        <a href="#">Pricing</a>
+                        <a href="#">Use Cases</a>
+                    </div>
+                    <div class="link-column">
+                        <h4>Company</h4>
+                        <a href="#">About Us</a>
+                        <a href="#">Contact</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SmartInsights. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay UI for Analysis Loading state -->
+    <div class="analysis-overlay" id="analysisOverlay">
+        <div class="loader-card glass">
+            <div class="spinner"></div>
+            <h3 class="text-gradient">Analyzing Market Data...</h3>
+            <p id="loaderText" style="transition: opacity 0.2s;">Fetching Google analytics signals...</p>
+            <div class="progress-bar">
+                <div class="progress" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Capture Modal for CSV Download -->
+    <div class="modal-overlay" id="leadCaptureModal">
+        <div class="modal-card glass">
+            <div class="modal-header">
+                <h3>Unlock Full Data Report</h3>
+                <button class="btn-close" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="modal-desc">Please provide your details to download the complete analysis data in CSV format.</p>
+
+            <form id="leadCaptureForm" class="lead-form">
+                <div class="input-field">
+                    <i class="fa-solid fa-user icon-left"></i>
+                    <input type="text" id="leadName" placeholder="Full Name" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa-solid fa-phone icon-left"></i>
+                    <input type="tel" id="leadPhone" placeholder="Contact Number" required>
+                </div>
+                <div class="input-field">
+                    <i class="fa-solid fa-envelope icon-left"></i>
+                    <input type="email" id="leadEmail" placeholder="Email Address" required>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full w-100 mt-2">
+                    <i class="fa-solid fa-file-csv"></i> Submit & Download CSV
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
